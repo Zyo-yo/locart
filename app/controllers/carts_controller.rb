@@ -1,5 +1,6 @@
 class CartsController < ApplicationController
   def show
+    @categories = Category.order(:name)
     @items = Product.where(id: cart.keys).order(:name).map do |product|
       [product, cart.fetch(product.id.to_s)]
     end

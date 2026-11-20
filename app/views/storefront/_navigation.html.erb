@@ -1,13 +1,34 @@
-<header class="shop-header">
-  <%= link_to "Locart", root_path, class: "shop-brand" %>
-  <p>Shop local. Discover nearby.</p>
+<% category_icons = {
+  "Coffee & Pantry" => "☕",
+  "Home Goods" => "⌂",
+  "Accessories" => "👜",
+  "Art & Stationery" => "✎"
+} %>
 
-  <nav aria-label="Product categories">
-    <%= link_to "All products", root_path %>
-    <% @categories.each do |category| %>
-      <%= link_to category.name, shop_category_path(category) %>
+<header class="shop-header">
+  <div class="shop-header-top">
+    <%= link_to root_path, class: "shop-logo", aria: { label: "Locart home" } do %>
+      <%= image_tag "locart-wordmark.png", class: "shop-logo-wide", alt: "" %>
+      <%= image_tag "locart-mark.png", class: "shop-logo-small", alt: "" %>
     <% end %>
-    <%= link_to "Cart", cart_path %>
+
+    <%= link_to cart_path, class: "shop-cart-link" do %>
+      <span aria-hidden="true">🛒</span> Cart
+    <% end %>
+  </div>
+
+  <nav class="shop-nav" aria-label="Product categories">
+    <%= link_to root_path, aria: { current: ("page" if current_page?(root_path)) } do %>
+      <span aria-hidden="true">▦</span> All products
+    <% end %>
+
+    <% @categories.each do |category| %>
+      <%= link_to shop_category_path(category),
+            aria: { current: ("page" if current_page?(shop_category_path(category))) } do %>
+        <span aria-hidden="true"><%= category_icons.fetch(category.name, "◇") %></span>
+        <%= category.name %>
+      <% end %>
+    <% end %>
   </nav>
 
   <%= form_with url: shop_search_path, method: :get, class: "shop-search" do %>
