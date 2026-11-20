@@ -74,4 +74,4 @@ ActiveRecord::Base.transaction do
   end
 end
 
-puts "Catalog ready. #{Product.count} products across #{Category.count} categories."
+puts "Catalog ready. #{Product.count} products across #{Category.count} categories."AdminUser.create!(email: 'admin@example.com', password: 'password', password_confirmation: 'password') if Rails.env.development?
