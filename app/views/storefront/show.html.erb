@@ -8,7 +8,7 @@
       <h1><%= @product.name %></h1>
       <p><%= @product.description %></p>
       <p class="shop-price"><%= number_to_currency(@product.price_cents / 100.0) %> CAD</p>
-
+        <p><%= button_to "Add to cart", cart_items_path(@product), method: :post %></p>
       <% if @product.categories.any? %>
         <p>Browse more in</p>
         <ul>

@@ -14,10 +14,18 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
+
+  #STORE FRONT 
   root "storefront#index"
   get "shop/search", to: "storefront#search", as: :shop_search
   get "shop/categories/:id", to: "storefront#category", as: :shop_category
   get "shop/products/:id", to: "storefront#show", as: :shop_product
+
+
+
+  #CART
+  get "cart", to: "carts#show", as: :cart
+  post "cart/items/:product_id", to: "carts#create", as: :cart_items
 end
 
 

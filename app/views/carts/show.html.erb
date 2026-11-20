@@ -1,0 +1,20 @@
+<div class="shop">
+  <main class="shop-content">
+    <h1>Your cart</h1>
+    <% if notice.present? %>
+      <p role="status"><%= notice %></p>
+    <% end %>
+
+    <% if @items.empty? %>
+      <p>Your cart is empty.</p>
+    <% else %>
+      <ul>
+        <% @items.each do |product, quantity| %>
+          <li><%= product.name %> × <%= quantity %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <%= link_to "Continue shopping", root_path %>
+  </main>
+</div>
