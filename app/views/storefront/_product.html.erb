@@ -1,0 +1,5 @@
+<article class="product-card">
+  <h2><%= link_to product.name, shop_product_path(product) %></h2>
+  <p><%= truncate(product.description, length: 115) %></p>
+  <p class="shop-price"><%= number_to_currency(product.price_cents / 100.0) %> CAD</p>
+</article>

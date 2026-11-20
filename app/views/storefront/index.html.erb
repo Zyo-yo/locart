@@ -1,0 +1,20 @@
+<div class="shop">
+  <%= render "navigation" %>
+
+  <main class="shop-content">
+    <h1><%= @heading %></h1>
+
+    <% if @query.present? %>
+      <p>Keyword: <strong><%= @query %></strong><%= " in #{@category.name}" if @category %></p>
+    <% end %>
+
+    <% if @products.any? %>
+      <div class="product-grid">
+        <%= render partial: "product", collection: @products %>
+      </div>
+      <div class="shop-pagination"><%= paginate @products %></div>
+    <% else %>
+      <p>No products found. Try another keyword or category.</p>
+    <% end %>
+  </main>
+</div>
