@@ -1,0 +1,25 @@
+<header class="shop-header">
+  <%= link_to "Locart", root_path, class: "shop-brand" %>
+  <p>Shop local. Discover nearby.</p>
+
+  <nav aria-label="Product categories">
+    <%= link_to "All products", root_path %>
+    <% @categories.each do |category| %>
+      <%= link_to category.name, shop_category_path(category) %>
+    <% end %>
+  </nav>
+
+  <%= form_with url: shop_search_path, method: :get, class: "shop-search" do %>
+    <div>
+      <%= label_tag :q, "Search products" %>
+      <%= search_field_tag :q, @query, placeholder: "Try coffee or ceramic" %>
+    </div>
+    <div>
+      <%= label_tag :category_id, "Category" %>
+      <%= select_tag :category_id,
+            options_from_collection_for_select(@categories, :id, :name, @category&.id),
+            include_blank: "All categories" %>
+    </div>
+    <%= submit_tag "Search" %>
+  <% end %>
+</header>

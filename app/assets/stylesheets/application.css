@@ -8,3 +8,29 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+.shop {
+  --forest: #214534;
+  --gold: #e4bd64;
+  --cream: #fbf7ec;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--forest);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.shop a { color: inherit; }
+.shop-header { padding: 1.5rem max(1rem, calc((100% - 68rem) / 2)); background: var(--forest); color: var(--cream); }
+.shop-brand { font: bold 2.5rem Georgia, serif; text-decoration: none; }
+.shop-header > p { margin: .25rem 0 1rem; }
+.shop-header nav, .shop-search { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+.shop-search { margin-top: 1rem; align-items: end; }
+.shop-search label { display: block; }
+.shop-search input, .shop-search select { box-sizing: border-box; max-width: 100%; padding: .65rem; font: inherit; }
+.shop-search input[type="submit"] { background: var(--gold); color: var(--forest); border: 1px solid var(--gold); border-radius: .35rem; cursor: pointer; }
+.shop-content { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.product-card, .product-detail { padding: 1.25rem; background: white; border: 1px solid #e0d9c7; border-radius: .65rem; }
+.product-card h2 { margin-top: 0; font-size: 1.2rem; }
+.shop-price { font-weight: 700; }
+.shop-pagination { margin-top: 1.5rem; }
+.shop-pagination a, .shop-pagination .current { padding: .35rem; }

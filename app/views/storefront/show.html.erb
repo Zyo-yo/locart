@@ -1,0 +1,22 @@
+<div class="shop">
+  <%= render "navigation" %>
+
+  <main class="shop-content">
+    <p><%= link_to "Back to all products", root_path %></p>
+
+    <article class="product-detail">
+      <h1><%= @product.name %></h1>
+      <p><%= @product.description %></p>
+      <p class="shop-price"><%= number_to_currency(@product.price_cents / 100.0) %> CAD</p>
+
+      <% if @product.categories.any? %>
+        <p>Browse more in</p>
+        <ul>
+          <% @product.categories.order(:name).each do |category| %>
+            <li><%= link_to category.name, shop_category_path(category) %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    </article>
+  </main>
+</div>
