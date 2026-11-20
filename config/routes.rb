@@ -26,6 +26,8 @@ Rails.application.routes.draw do
   #CART
   get "cart", to: "carts#show", as: :cart
   post "cart/items/:product_id", to: "carts#create", as: :cart_items
+  patch "cart/items/:product_id", to: "carts#update", as: :update_cart_item
+  delete "cart/items/:product_id", to: "carts#destroy", as: :remove_cart_item
 end
 
 
