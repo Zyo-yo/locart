@@ -1,0 +1,23 @@
+ActiveAdmin.register Product do
+  permit_params :name, :description, :price_cents, category_ids: []
+  config.filters = false
+
+  index do
+    id_column
+    column :name
+    column :price_cents
+    column("Categories") { |product| product.categories.map(&:name).join(", ") }
+    actions
+  end
+
+  form do |f|
+    f.semantic_errors
+    f.inputs "Product details" do
+      f.input :name
+      f.input :description
+      f.input :price_cents, label: "Price in cents", hint: "Enter 1899 for $18.99."
+      f.input :categories, as: :check_boxes, collection: Category.order(:name)
+    end
+    f.actions
+  end
+end
