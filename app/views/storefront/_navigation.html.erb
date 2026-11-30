@@ -19,9 +19,15 @@
       <% end %>
 
       <% if customer_signed_in? %>
-        <span><%= current_customer.username %></span>
+        <span class="shop-account-badge">
+          <span>Signed in as</span>
+          <strong><%= current_customer.username %></strong>
+        </span>
+
         <%= button_to "Sign out", destroy_customer_session_path,
-              method: :delete, class: "shop-account-link" %>
+              method: :delete,
+              class: "shop-account-link",
+              form: { data: { turbo_confirm: "Sign out of Locart?" } } %>
       <% else %>
         <%= link_to "Sign in", new_customer_session_path, class: "shop-account-link" %>
         <%= link_to "Create account", new_customer_registration_path,
@@ -49,12 +55,14 @@
       <%= label_tag :q, "Search products" %>
       <%= search_field_tag :q, @query, placeholder: "Try coffee or ceramic" %>
     </div>
+
     <div>
       <%= label_tag :category_id, "Category" %>
       <%= select_tag :category_id,
             options_from_collection_for_select(categories, :id, :name, @category&.id),
             include_blank: "All categories" %>
     </div>
+
     <%= submit_tag "Search" %>
   <% end %>
 </header>

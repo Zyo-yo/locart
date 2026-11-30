@@ -246,3 +246,22 @@ body:has(.shop) {
     flex-wrap: wrap;
   }
 }
+
+
+.shop-account-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--gold);
+  border-radius: .5rem;
+  background: var(--cream);
+  color: var(--forest);
+  font-size: .875rem;
+}
+
+.shop-account-badge strong {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
