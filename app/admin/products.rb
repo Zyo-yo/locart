@@ -1,5 +1,5 @@
 ActiveAdmin.register Product do
-  permit_params :name, :description, :price_cents, category_ids: []
+  permit_params :name, :description, :price_cents, :image, category_ids: []
   config.filters = false
 
   index do
@@ -17,6 +17,9 @@ ActiveAdmin.register Product do
       f.input :description
       f.input :price_cents, label: "Price in cents", hint: "Enter 1899 for $18.99."
       f.input :categories, as: :check_boxes, collection: Category.order(:name)
+      f.input :image, as: :file, label: "Product photo",
+        input_html: { accept: "image/jpeg,image/png,image/webp" },
+        hint: "Choose a photo to replace the current one. Leave blank to keep it."
     end
     f.actions
   end

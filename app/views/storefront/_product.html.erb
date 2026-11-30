@@ -1,4 +1,9 @@
 <article class="product-card">
+  <% if product.image.attached? %>
+    <%= image_tag product.image.variant(:thumbnail),
+          alt: product.name, class: "shop-product-thumbnail",
+          width: 480, height: 360, loading: "lazy" %>
+  <% end %>
   <h2><%= link_to product.name, shop_product_path(product) %></h2>
   <p><%= truncate(product.description, length: 115) %></p>
   <p class="shop-price"><%= number_to_currency(product.price_cents / 100.0) %> CAD</p>
