@@ -175,3 +175,74 @@ body:has(.shop) {
 .shop .product-detail :focus-visible {
   outline-color: var(--gold);
 }
+
+.shop-account-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.shop-account-nav form {
+  margin: 0;
+}
+
+.shop .shop-account-link,
+.shop-auth-submit {
+  display: inline-flex;
+  align-items: center;
+  padding: .65rem .9rem;
+  border: 1px solid var(--gold);
+  border-radius: .5rem;
+  background: var(--gold);
+  color: var(--forest);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.shop-auth {
+  max-width: 28rem;
+  margin: 1rem auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #e0d9c7;
+  border-radius: .75rem;
+  background: white;
+}
+
+.shop-auth h1 {
+  margin-top: 0;
+}
+
+.shop-auth form {
+  display: grid;
+  gap: 1rem;
+}
+
+.shop-auth label {
+  display: block;
+  margin-bottom: .25rem;
+  font-weight: 650;
+}
+
+.shop-auth input:not([type="submit"]) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: .7rem;
+  border: 1px solid #b6baad;
+  border-radius: .4rem;
+  font: inherit;
+}
+
+.shop-auth-error {
+  padding: .75rem 1.5rem;
+  background: #fff0ed;
+  color: #772020;
+}
+
+@media (max-width: 36rem) {
+  .shop-header-top {
+    flex-wrap: wrap;
+  }
+}

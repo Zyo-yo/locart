@@ -1,0 +1,28 @@
+<div class="shop">
+  <%= render "storefront/navigation" %>
+
+  <main class="shop-content">
+    <section class="shop-auth">
+      <h1>Sign in to Locart</h1>
+
+      <% if alert.present? %>
+        <p class="shop-auth-error" role="alert"><%= alert %></p>
+      <% end %>
+
+      <%= form_with model: resource, scope: resource_name,
+            url: session_path(resource_name), data: { turbo: false } do |f| %>
+        <div>
+          <%= f.label :username %>
+          <%= f.text_field :username, autocomplete: "username", required: true %>
+        </div>
+        <div>
+          <%= f.label :password %>
+          <%= f.password_field :password, autocomplete: "current-password", required: true %>
+        </div>
+        <%= f.submit "Sign in", class: "shop-auth-submit" %>
+      <% end %>
+
+      <p>New to Locart? <%= link_to "Create an account", new_customer_registration_path %>.</p>
+    </section>
+  </main>
+</div>

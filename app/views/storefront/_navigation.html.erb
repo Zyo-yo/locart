@@ -1,3 +1,4 @@
+<% categories = @categories || Category.order(:name) %>
 <% category_icons = {
   "Coffee & Pantry" => "☕",
   "Home Goods" => "⌂",
@@ -12,9 +13,21 @@
       <%= image_tag "locart-mark.png", class: "shop-logo-small", alt: "" %>
     <% end %>
 
-    <%= link_to cart_path, class: "shop-cart-link" do %>
-      <span aria-hidden="true">🛒</span> Cart
-    <% end %>
+    <div class="shop-account-nav">
+      <%= link_to cart_path, class: "shop-cart-link" do %>
+        <span aria-hidden="true">🛒</span> Cart
+      <% end %>
+
+      <% if customer_signed_in? %>
+        <span><%= current_customer.username %></span>
+        <%= button_to "Sign out", destroy_customer_session_path,
+              method: :delete, class: "shop-account-link" %>
+      <% else %>
+        <%= link_to "Sign in", new_customer_session_path, class: "shop-account-link" %>
+        <%= link_to "Create account", new_customer_registration_path,
+              class: "shop-account-link" %>
+      <% end %>
+    </div>
   </div>
 
   <nav class="shop-nav" aria-label="Product categories">
@@ -22,7 +35,7 @@
       <span aria-hidden="true">▦</span> All products
     <% end %>
 
-    <% @categories.each do |category| %>
+    <% categories.each do |category| %>
       <%= link_to shop_category_path(category),
             aria: { current: ("page" if current_page?(shop_category_path(category))) } do %>
         <span aria-hidden="true"><%= category_icons.fetch(category.name, "◇") %></span>
@@ -39,7 +52,7 @@
     <div>
       <%= label_tag :category_id, "Category" %>
       <%= select_tag :category_id,
-            options_from_collection_for_select(@categories, :id, :name, @category&.id),
+            options_from_collection_for_select(categories, :id, :name, @category&.id),
             include_blank: "All categories" %>
     </div>
     <%= submit_tag "Search" %>
