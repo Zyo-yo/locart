@@ -24,6 +24,14 @@ ActiveAdmin.register Customer do
       row("Orders") { |customer| customer.orders.count }
     end
 
+    panel "Recent orders" do
+      table_for resource.orders.order(created_at: :desc, id: :desc).limit(10) do
+        column("Order") { |order| link_to "Order ##{order.id}", admin_order_path(order) }
+        column :created_at
+        column :status
+      end
+    end
+
     active_admin_comments_for(resource)
   end
 end

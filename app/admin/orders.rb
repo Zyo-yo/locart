@@ -16,6 +16,7 @@ ActiveAdmin.register Order do
 
   show do
     attributes_table do
+      row("Customer") { |order| link_to order.customer.username, admin_customer_path(order.customer) }
       row :status
       row :created_at
       row :paid_at
