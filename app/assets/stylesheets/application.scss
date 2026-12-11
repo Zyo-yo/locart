@@ -14,7 +14,7 @@ $control-spacing: .5rem;
 }
 
 .shop a { color: inherit; }
-.shop-header { padding: 1.5rem unquote("max(1rem, calc((100% - 68rem) / 2))"); background: var(--forest); color: var(--cream); }
+.shop-header { padding: 1.5rem 1rem; background: var(--forest); color: var(--cream); }
 .shop-brand { font: bold 2.5rem Georgia, serif; text-decoration: none; }
 .shop-header > p { margin: .25rem 0 1rem; }
 .shop-header nav, .shop-search { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
@@ -23,7 +23,7 @@ $control-spacing: .5rem;
 .shop-search input, .shop-search select { box-sizing: border-box; max-width: 100%; padding: .65rem; font: inherit; }
 .shop-search input[type="submit"] { background: var(--gold); color: var(--forest); border: 1px solid var(--gold); border-radius: .35rem; cursor: pointer; }
 .shop-content { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-.product-grid { display: grid; grid-template-columns: repeat(auto-fit, unquote("minmax(min(100%, 16rem), 1fr)")); gap: 1rem; }
+.product-grid { display: grid; gap: 1rem; }
 .product-card, .product-detail { padding: 1.25rem; background: white; border: 1px solid #e0d9c7; border-radius: .65rem; }
 .product-card h2 { margin-top: 0; font-size: 1.2rem; }
 .shop-price { font-weight: 700; }
@@ -54,7 +54,8 @@ body:has(.shop) {
 
 .shop-logo-wide {
   display: block;
-  width: unquote("min(17rem, 55vw)");
+  width: 17rem;
+  max-width: 55vw;
   height: auto;
 }
 
@@ -396,7 +397,10 @@ body:has(.shop) {
 .shop-content > h1,
 .shop-feature-info h1 {
   margin: 0 0 1rem;
-  font: 600 unquote("clamp(1.9rem, 4vw, 3.25rem)") / 1.12 Georgia, serif;
+  font-family: Georgia, serif;
+  font-size: unquote("clamp(1.9rem, 4vw, 3.25rem)");
+  font-weight: 600;
+  line-height: 1.12;
   overflow-wrap: anywhere;
 }
 
