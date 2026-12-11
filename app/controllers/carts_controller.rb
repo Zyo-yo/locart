@@ -1,10 +1,9 @@
 class CartsController < ApplicationController
   def show
     @categories = Category.order(:name)
-    @items = Product.where(id: cart.keys).order(:name).map do |product|
-      [product, cart.fetch(product.id.to_s)]
-    end
-    @subtotal_cents = @items.sum { |product, quantity| product.price_cents * quantity }
+    contents = CartContents.new(cart)
+    @items = contents.items
+    @subtotal_cents = contents.subtotal_cents
   end
 
   def create

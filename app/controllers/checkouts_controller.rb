@@ -47,12 +47,9 @@ class CheckoutsController < ApplicationController
   private
 
   def load_checkout
-    cart = session[:cart] || {}
-    @items = Product.where(id: cart.keys).order(:name, :id).map do |product|
-      [product, cart.fetch(product.id.to_s)]
-    end
-
-    @subtotal_cents = @items.sum { |product, quantity| product.price_cents * quantity }
+    contents = CartContents.new(session[:cart] || {})
+    @items = contents.items
+    @subtotal_cents = contents.subtotal_cents
     @customer = current_customer
     @province = @customer.province
     @address_ready = [@customer.shipping_street, @customer.shipping_city,
