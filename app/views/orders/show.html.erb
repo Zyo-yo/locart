@@ -24,6 +24,10 @@
         </ul>
         <%= render "totals", order: @order %>
         <p>Status: <%= @order.status.humanize %></p>
+        <% if @order.status == "pending" && @order.total_cents.positive? && StripeOrderPayment.enabled? %>
+          <%= button_to "Pay with Stripe (test)", payment_order_path(@order), method: :post,
+                class: "shop-add-to-cart", form: { data: { turbo: false } } %>
+        <% end %>
       </section>
     </div>
   </main>

@@ -32,7 +32,11 @@
         </ul>
         <% if @quote %>
           <%= render "orders/totals", order: @quote %>
-          <p>No payment is collected for this demo order.</p>
+          <% if StripeOrderPayment.enabled? %>
+            <p>After placing the order, you can pay in Stripe test mode.</p>
+          <% else %>
+            <p>No payment is collected for this demo order.</p>
+          <% end %>
           <%= button_to "Place order", checkout_path, method: :post, class: "shop-add-to-cart",
                 params: { checkout_token: @checkout_token, review_key: @review_key } %>
         <% else %>

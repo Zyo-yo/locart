@@ -29,7 +29,10 @@ Rails.application.routes.draw do
   get "cart", to: "carts#show", as: :cart
   get "checkout", to: "checkouts#show", as: :checkout
   post "checkout", to: "checkouts#create"
-  resources :orders, only: [:index, :show]
+  resources :orders, only: [:index, :show] do
+    post :payment, on: :member
+  end
+  post "stripe/webhook", to: "stripe_webhooks#create"
   post "cart/items/:product_id", to: "carts#create", as: :cart_items
   patch "cart/items/:product_id", to: "carts#update", as: :update_cart_item
   delete "cart/items/:product_id", to: "carts#destroy", as: :remove_cart_item

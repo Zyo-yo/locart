@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_050000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_060000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -124,8 +124,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_050000) do
     t.bigint "total_cents", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "stripe_checkout_session_id"
+    t.string "stripe_payment_intent_id"
+    t.string "stripe_customer_id"
+    t.datetime "paid_at"
+    t.datetime "shipped_at"
     t.index ["checkout_token"], name: "index_orders_on_checkout_token", unique: true
     t.index ["customer_id"], name: "index_orders_on_customer_id"
+    t.index ["stripe_checkout_session_id"], name: "index_orders_on_stripe_checkout_session_id", unique: true
+    t.index ["stripe_payment_intent_id"], name: "index_orders_on_stripe_payment_intent_id", unique: true
   end
 
   create_table "pages", force: :cascade do |t|
