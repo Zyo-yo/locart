@@ -1,0 +1,50 @@
+<div class="shop">
+  <%= render "storefront/navigation" %>
+
+  <main class="shop-content">
+    <h1>Review checkout</h1>
+
+    <div class="shop-checkout-grid">
+      <section class="product-detail" aria-labelledby="checkout-address">
+        <h2 id="checkout-address">Shipping address</h2>
+        <% if @address_ready %>
+          <address>
+            <%= @customer.shipping_street %><br>
+            <%= @customer.shipping_city %>, <%= @province.name %><br>
+            <%= @customer.shipping_postal_code %>
+          </address>
+          <p><%= link_to "Edit shipping address", edit_shipping_address_path(from: "checkout") %></p>
+        <% else %>
+          <p>Add a shipping address to continue.</p>
+          <%= link_to "Add shipping address", edit_shipping_address_path(from: "checkout") %>
+        <% end %>
+      </section>
+
+      <section class="product-detail" aria-labelledby="checkout-summary">
+        <h2 id="checkout-summary">Order summary</h2>
+        <ul class="shop-checkout-items">
+          <% @items.each do |product, quantity| %>
+            <li>
+              <span><%= product.name %> × <%= quantity %></span>
+              <strong><%= number_to_currency(product.price_cents * quantity / 100.0) %></strong>
+            </li>
+          <% end %>
+        </ul>
+        <% if @quote %>
+          <%= render "orders/totals", order: @quote %>
+          <% if StripeOrderPayment.enabled? %>
+            <p>After placing the order, you can pay in Stripe test mode.</p>
+          <% else %>
+            <p>No payment is collected for this demo order.</p>
+          <% end %>
+          <%= button_to "Place order", checkout_path, method: :post, class: "shop-add-to-cart",
+                params: { checkout_token: @checkout_token, review_key: @review_key } %>
+        <% else %>
+          <p>Subtotal <strong><%= number_to_currency(@subtotal_cents / 100.0) %> CAD</strong></p>
+          <p>Add a shipping address to see your taxes and total.</p>
+        <% end %>
+        <%= link_to "Edit cart", cart_path %>
+      </section>
+    </div>
+  </main>
+</div>

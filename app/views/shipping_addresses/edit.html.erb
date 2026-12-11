@@ -1,0 +1,40 @@
+<div class="shop">
+  <%= render "storefront/navigation" %>
+
+  <main class="shop-content">
+    <section class="shop-auth" aria-labelledby="shipping-address-heading">
+      <h1 id="shipping-address-heading">Shipping address</h1>
+
+      <% if @customer.errors.any? %>
+        <ul class="shop-auth-error" role="alert">
+          <% @customer.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <%= form_with model: @customer, url: shipping_address_path, method: :patch do |form| %>
+        <%= hidden_field_tag :from, "checkout" if params[:from] == "checkout" %>
+        <div>
+          <%= form.label :shipping_street, "Street address" %>
+          <%= form.text_field :shipping_street, autocomplete: "street-address", required: true %>
+        </div>
+        <div>
+          <%= form.label :shipping_city, "City or town" %>
+          <%= form.text_field :shipping_city, autocomplete: "address-level2", required: true %>
+        </div>
+        <div>
+          <%= form.label :province_id, "Province or territory" %>
+          <%= form.collection_select :province_id, @provinces, :id, :name,
+                { prompt: "Select a province or territory" },
+                { autocomplete: "address-level1", required: true } %>
+        </div>
+        <div>
+          <%= form.label :shipping_postal_code, "Postal code" %>
+          <%= form.text_field :shipping_postal_code, autocomplete: "postal-code", required: true %>
+        </div>
+        <%= form.submit "Save address", class: "shop-auth-submit" %>
+      <% end %>
+    </section>
+  </main>
+</div>

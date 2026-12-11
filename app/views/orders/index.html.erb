@@ -1,0 +1,19 @@
+<div class="shop">
+  <%= render "storefront/navigation" %>
+  <main class="shop-content">
+    <h1>Your orders</h1>
+    <% if @orders.empty? %>
+      <p>You have no orders yet.</p>
+    <% else %>
+      <ul class="shop-order-list">
+        <% @orders.each do |order| %>
+          <li class="product-card">
+            <%= link_to "Order ##{order.id}", order_path(order) %>
+            <span><%= order.created_at.to_date.to_fs(:long) %></span>
+            <strong><%= number_to_currency(order.total_cents / 100.0) %> CAD</strong>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </main>
+</div>

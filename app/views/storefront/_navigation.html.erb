@@ -1,25 +1,73 @@
-<header class="shop-header">
-  <%= link_to "Locart", root_path, class: "shop-brand" %>
-  <p>Shop local. Discover nearby.</p>
+<% content_for :shop_navigation_present, "true" %>
+<% categories = @categories || Category.order(:name) %>
+<% cart_count = (session[:cart] || {}).values.sum %>
 
-  <nav aria-label="Product categories">
-    <%= link_to "All products", root_path %>
-    <% @categories.each do |category| %>
-      <%= link_to category.name, shop_category_path(category) %>
+<header class="locart-header">
+  <div class="locart-header-main">
+    <%= link_to root_path, class: "locart-header-logo", aria: { label: "Locart home" } do %>
+      <%= image_tag "locart-wordmark.png", class: "locart-wordmark", alt: "" %>
+      <span class="locart-compact-brand">
+        <%= image_tag "locart-mark.png", alt: "" %>
+        <span>Locart</span>
+      </span>
     <% end %>
-  </nav>
 
-  <%= form_with url: shop_search_path, method: :get, class: "shop-search" do %>
-    <div>
-      <%= label_tag :q, "Search products" %>
-      <%= search_field_tag :q, @query, placeholder: "Try coffee or ceramic" %>
-    </div>
-    <div>
-      <%= label_tag :category_id, "Category" %>
+    <%= form_with url: shop_search_path, method: :get, class: "locart-header-search",
+          role: "search" do %>
+      <%= hidden_field_tag :filter, @product_filter if @product_filter %>
+      <%= search_field_tag :q, @query, placeholder: "Search products",
+            aria: { label: "Search products" } %>
       <%= select_tag :category_id,
-            options_from_collection_for_select(@categories, :id, :name, @category&.id),
-            include_blank: "All categories" %>
+            options_from_collection_for_select(categories, :id, :name, @category&.id),
+            include_blank: "All categories", aria: { label: "Category" } %>
+      <%= submit_tag "Search" %>
+    <% end %>
+
+    <div class="locart-header-actions">
+      <details class="locart-account-menu">
+        <summary>
+          <span><%= customer_signed_in? ? current_customer.username : "Account" %></span>
+        </summary>
+        <div class="locart-account-panel">
+          <% if customer_signed_in? %>
+            <%= link_to "Orders", orders_path %>
+            <%= link_to "Shipping address", edit_shipping_address_path %>
+            <%= button_to "Sign out", destroy_customer_session_path, method: :delete,
+                  form: { data: { turbo_confirm: "Sign out of Locart?" } } %>
+          <% else %>
+            <%= link_to "Sign in", new_customer_session_path %>
+            <%= link_to "Create account", new_customer_registration_path %>
+          <% end %>
+          <% if admin_user_signed_in? %>
+            <hr>
+            <%= link_to "Admin dashboard", admin_root_path, class: "locart-staff-link" %>
+          <% end %>
+        </div>
+      </details>
+
+      <%= link_to cart_path, class: "locart-header-cart", aria: { current: ("page" if current_page?(cart_path)) } do %>
+        Cart
+        <% if cart_count.positive? %>
+          <span class="locart-cart-count" aria-label="<%= pluralize(cart_count, "item") %>"><%= cart_count %></span>
+        <% end %>
+      <% end %>
     </div>
-    <%= submit_tag "Search" %>
-  <% end %>
+  </div>
+
+  <div class="locart-header-bar">
+    <div class="locart-header-navs">
+      <nav class="locart-category-nav" aria-label="Product categories">
+        <%= link_to "Home", root_path, aria: { current: ("page" if current_page?(root_path)) } %>
+        <% categories.each do |category| %>
+          <%= link_to category.name, shop_category_path(category),
+                aria: { current: ("page" if current_page?(shop_category_path(category))) } %>
+        <% end %>
+      </nav>
+      <nav class="locart-info-nav" aria-label="Store information">
+        <%= link_to "About", about_path, aria: { current: ("page" if current_page?(about_path)) } %>
+        <%= link_to "Contact", contact_path, aria: { current: ("page" if current_page?(contact_path)) } %>
+      </nav>
+    </div>
+  </div>
 </header>
+<%= render "storefront/flash" %>

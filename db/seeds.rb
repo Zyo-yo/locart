@@ -74,4 +74,22 @@ ActiveRecord::Base.transaction do
   end
 end
 
-puts "Catalog ready. #{Product.count} products across #{Category.count} categories."AdminUser.create!(email: 'admin@example.com', password: 'password', password_confirmation: 'password') if Rails.env.development?
+puts "Catalog ready. #{Product.count} products across #{Category.count} categories."
+
+Page.find_or_create_by!(slug: "about") do |page|
+  page.title = "About Locart"
+  page.body = "Locart is a Winnipeg storefront for discovering goods from Manitoba makers."
+end
+
+Page.find_or_create_by!(slug: "contact") do |page|
+  page.title = "Contact Locart"
+  page.body = "Have a question about a product or local pickup? This page will list our customer support details when the store launches."
+end
+
+# Set these environment variables to provision a local admin on a fresh database.
+if Rails.env.development? && ENV["LOCART_ADMIN_PASSWORD"].present?
+  AdminUser.find_or_create_by!(username: ENV.fetch("LOCART_ADMIN_USERNAME")) do |admin|
+    admin.email = ENV.fetch("LOCART_ADMIN_EMAIL")
+    admin.password = ENV.fetch("LOCART_ADMIN_PASSWORD")
+  end
+end

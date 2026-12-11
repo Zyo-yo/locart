@@ -1,0 +1,9 @@
+one:
+  username: test_shopper
+  email: test-shopper@example.test
+  encrypted_password: <%= Devise::Encryptor.digest(Customer, "fixture-only-password") %>
+
+two:
+  username: other_shopper
+  email: other-shopper@example.test
+  encrypted_password: <%= Devise::Encryptor.digest(Customer, "fixture-only-password") %>

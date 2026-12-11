@@ -7,6 +7,7 @@ gem "sprockets-rails"
 gem "sassc-rails"
 gem "activeadmin", "~> 3.5.2"
 gem "devise"
+gem "stripe"
 # Use postgresql as the database for Active Record
 gem "pg", "~> 1.1"
 # Use the Puma web server [https://github.com/puma/puma]

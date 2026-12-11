@@ -1,0 +1,9 @@
+<nav class="shop-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><%= link_to "Shop", root_path %></li>
+    <% if category %>
+      <li><span aria-hidden="true">/</span> <%= link_to category.name, shop_category_path(category) %></li>
+    <% end %>
+    <li aria-current="page"><span aria-hidden="true">/</span> <%= current %></li>
+  </ol>
+</nav>

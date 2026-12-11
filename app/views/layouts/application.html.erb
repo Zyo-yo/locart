@@ -14,9 +14,8 @@
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <%= favicon_link_tag "locart-mark.png", type: "image/png" %>
+    <%= favicon_link_tag "locart-mark.png", rel: "apple-touch-icon", type: "image/png" %>
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :"application", "data-turbo-track": "reload" %>
@@ -24,6 +23,12 @@
   </head>
 
   <body>
-    <%= yield %>
+    <% page_content = yield %>
+    <% unless content_for?(:shop_navigation_present) %>
+      <nav aria-label="Storefront navigation">
+        <%= link_to "Home", root_path %>
+      </nav>
+    <% end %>
+    <%= page_content %>
   </body>
 </html>

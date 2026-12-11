@@ -2,21 +2,32 @@
   <%= render "navigation" %>
 
   <main class="shop-content">
-    <p><%= link_to "Back to all products", root_path %></p>
+    <%= render "breadcrumbs", current: @product.name, category: @breadcrumb_category %>
 
-    <article class="product-detail">
-      <h1><%= @product.name %></h1>
-      <p><%= @product.description %></p>
-      <p class="shop-price"><%= number_to_currency(@product.price_cents / 100.0) %> CAD</p>
+    <article class="product-detail shop-product-feature">
+      <div class="shop-feature-image">
+        <% if @product.image.attached? %>
+          <%= image_tag @product.image.variant(:detail), alt: @product.name, class: "shop-product-photo" %>
+        <% else %>
+          <%= image_tag "locart-mark.png", alt: "", class: "shop-photo-placeholder" %>
+        <% end %>
+      </div>
 
-      <% if @product.categories.any? %>
-        <p>Browse more in</p>
-        <ul>
-          <% @product.categories.order(:name).each do |category| %>
-            <li><%= link_to category.name, shop_category_path(category) %></li>
-          <% end %>
-        </ul>
-      <% end %>
+      <div class="shop-feature-info">
+        <h1><%= @product.name %></h1>
+        <p class="shop-price"><%= number_to_currency(@product.price_cents / 100.0) %> <small>CAD</small></p>
+        <p class="shop-feature-description"><%= @product.description %></p>
+
+        <%= button_to "Add to cart", cart_items_path(@product), method: :post, class: "shop-add-to-cart" %>
+
+        <% if @product_categories.any? %>
+          <nav class="shop-feature-categories" aria-label="Related categories">
+            <% @product_categories.each do |category| %>
+              <%= link_to category.name, shop_category_path(category) %>
+            <% end %>
+          </nav>
+        <% end %>
+      </div>
     </article>
   </main>
 </div>
