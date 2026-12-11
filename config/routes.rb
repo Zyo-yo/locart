@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   devise_for :customers
+  resource :shipping_address, only: [:edit, :update]
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -26,9 +27,15 @@ Rails.application.routes.draw do
 
   #CART
   get "cart", to: "carts#show", as: :cart
+  get "checkout", to: "checkouts#show", as: :checkout
+  post "checkout", to: "checkouts#create"
+  resources :orders, only: [:index, :show]
   post "cart/items/:product_id", to: "carts#create", as: :cart_items
   patch "cart/items/:product_id", to: "carts#update", as: :update_cart_item
   delete "cart/items/:product_id", to: "carts#destroy", as: :remove_cart_item
+
+  get "about", to: "pages#show", defaults: { slug: "about" }, as: :about
+  get "contact", to: "pages#show", defaults: { slug: "contact" }, as: :contact
 end
 
 

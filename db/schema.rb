@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_153856) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_050000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -86,9 +86,55 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_153856) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "province_id"
+    t.string "shipping_street"
+    t.string "shipping_city"
+    t.string "shipping_postal_code"
     t.index ["email"], name: "index_customers_on_email", unique: true
+    t.index ["province_id"], name: "index_customers_on_province_id"
     t.index ["reset_password_token"], name: "index_customers_on_reset_password_token", unique: true
     t.index ["username"], name: "index_customers_on_username", unique: true
+  end
+
+  create_table "order_items", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.string "product_name", null: false
+    t.integer "quantity", null: false
+    t.bigint "unit_price_cents", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_order_items_on_order_id"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.bigint "customer_id", null: false
+    t.string "checkout_token", null: false
+    t.string "status", default: "pending", null: false
+    t.string "shipping_street", null: false
+    t.string "shipping_city", null: false
+    t.string "shipping_postal_code", null: false
+    t.string "shipping_province", null: false
+    t.integer "gst_rate", null: false
+    t.integer "pst_rate", null: false
+    t.integer "hst_rate", null: false
+    t.bigint "subtotal_cents", null: false
+    t.bigint "gst_cents", null: false
+    t.bigint "pst_cents", null: false
+    t.bigint "hst_cents", null: false
+    t.bigint "total_cents", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["checkout_token"], name: "index_orders_on_checkout_token", unique: true
+    t.index ["customer_id"], name: "index_orders_on_customer_id"
+  end
+
+  create_table "pages", force: :cascade do |t|
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_pages_on_slug", unique: true
   end
 
   create_table "product_categories", force: :cascade do |t|
@@ -109,8 +155,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_153856) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "provinces", force: :cascade do |t|
+    t.string "code", null: false
+    t.string "name", null: false
+    t.integer "gst_rate", default: 0, null: false
+    t.integer "pst_rate", default: 0, null: false
+    t.integer "hst_rate", default: 0, null: false
+    t.index ["code"], name: "index_provinces_on_code", unique: true
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "customers", "provinces"
+  add_foreign_key "order_items", "orders"
+  add_foreign_key "orders", "customers"
   add_foreign_key "product_categories", "categories"
   add_foreign_key "product_categories", "products"
 end

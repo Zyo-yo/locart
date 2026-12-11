@@ -1,0 +1,30 @@
+<div class="shop">
+  <%= render "storefront/navigation" %>
+  <main class="shop-content">
+    <p><%= link_to "Back to your orders", orders_path %></p>
+    <h1>Order #<%= @order.id %></h1>
+    <div class="shop-checkout-grid">
+      <section class="product-detail" aria-labelledby="order-address">
+        <h2 id="order-address">Shipping address</h2>
+        <address>
+          <%= @order.shipping_street %><br>
+          <%= @order.shipping_city %>, <%= @order.shipping_province %><br>
+          <%= @order.shipping_postal_code %>
+        </address>
+      </section>
+      <section class="product-detail" aria-labelledby="order-summary">
+        <h2 id="order-summary">Order details</h2>
+        <ul class="shop-checkout-items">
+          <% @order.order_items.order(:id).each do |item| %>
+            <li>
+              <span><%= item.product_name %> × <%= item.quantity %></span>
+              <strong><%= number_to_currency(item.unit_price_cents * item.quantity / 100.0) %></strong>
+            </li>
+          <% end %>
+        </ul>
+        <%= render "totals", order: @order %>
+        <p>Status: <%= @order.status.humanize %></p>
+      </section>
+    </div>
+  </main>
+</div>

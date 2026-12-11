@@ -19,7 +19,7 @@ ActiveAdmin.register Product do
       f.input :categories, as: :check_boxes, collection: Category.order(:name)
       f.input :image, as: :file, label: "Product photo",
         input_html: { accept: "image/jpeg,image/png,image/webp" },
-        hint: "Choose a photo to replace the current one. Leave blank to keep it."
+        hint: "JPEG, PNG, or WebP, up to 5 MB. Leave blank to keep the current photo."
     end
     f.actions
   end

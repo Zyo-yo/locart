@@ -23,6 +23,12 @@
   </head>
 
   <body>
-    <%= yield %>
+    <% page_content = yield %>
+    <% unless content_for?(:shop_navigation_present) %>
+      <nav aria-label="Storefront navigation">
+        <%= link_to "Home", root_path %>
+      </nav>
+    <% end %>
+    <%= page_content %>
   </body>
 </html>

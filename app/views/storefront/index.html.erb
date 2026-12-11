@@ -2,11 +2,23 @@
   <%= render "navigation" %>
 
   <main class="shop-content">
+    <% if action_name == "category" %>
+      <%= render "breadcrumbs", current: @category.name, category: nil %>
+    <% end %>
     <h1><%= @heading %></h1>
 
     <% if @query.present? %>
       <p>Keyword: <strong><%= @query %></strong><%= " in #{@category.name}" if @category %></p>
     <% end %>
+
+    <nav class="shop-filters" aria-label="Filter products">
+      <% search_options = request.query_parameters.slice("q", "category_id") %>
+      <% [["All products", nil], ["New Arrivals", "new"], ["Recently Updated", "updated"]].each do |label, filter| %>
+        <% query = search_options.merge("filter" => filter).compact.to_query %>
+        <% filter_url = query.empty? ? request.path : "#{request.path}?#{query}" %>
+        <%= link_to label, filter_url, aria: { current: ("page" if @product_filter == filter) } %>
+      <% end %>
+    </nav>
 
     <% if @products.any? %>
       <div class="product-grid">
@@ -14,7 +26,11 @@
       </div>
       <div class="shop-pagination"><%= paginate @products %></div>
     <% else %>
-      <p>No products found. Try another keyword or category.</p>
+      <% if @product_filter %>
+        <p>No products match this filter. Choose All products to clear it.</p>
+      <% else %>
+        <p>No products found. Try another keyword or category.</p>
+      <% end %>
     <% end %>
   </main>
 </div>

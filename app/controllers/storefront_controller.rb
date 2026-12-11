@@ -30,6 +30,9 @@ class StorefrontController < ApplicationController
 
   def show
     @product = Product.find(params[:id])
+    @product_categories = @product.categories.order(:name).to_a
+    @breadcrumb_category = @product_categories.find { |category| category.id.to_s == params[:category_id] } ||
+                           @product_categories.first
   end
 
   private
@@ -39,6 +42,18 @@ class StorefrontController < ApplicationController
   end
 
   def load_products(products)
+    @product_filter = params[:filter].presence_in(%w[new updated])
+    cutoff = 3.days.ago
+
+    products = case @product_filter
+    when "new"
+      products.where(created_at: cutoff..)
+    when "updated"
+      products.where(created_at: ...cutoff, updated_at: cutoff..)
+    else
+      products
+    end
+
     @products = products.order(:name, :id).page(params[:page]).per(12)
   end
 end

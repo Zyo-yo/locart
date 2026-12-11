@@ -1,10 +1,21 @@
-<article class="product-card">
-  <% if product.image.attached? %>
-    <%= image_tag product.image.variant(:thumbnail),
-          alt: product.name, class: "shop-product-thumbnail",
-          width: 480, height: 360, loading: "lazy" %>
+<% product_url = shop_product_path(product, category_id: @category&.id) %>
+<article class="product-card shop-catalog-card">
+  <%= link_to product_url, class: "shop-catalog-image", aria: { label: "View #{product.name}" } do %>
+    <% if product.image.attached? %>
+      <%= image_tag product.image.variant(:thumbnail), alt: "",
+            class: "shop-product-thumbnail", loading: "lazy" %>
+    <% else %>
+      <%= image_tag "locart-mark.png", alt: "", class: "shop-photo-placeholder" %>
+    <% end %>
   <% end %>
-  <h2><%= link_to product.name, shop_product_path(product) %></h2>
-  <p><%= truncate(product.description, length: 115) %></p>
-  <p class="shop-price"><%= number_to_currency(product.price_cents / 100.0) %> CAD</p>
+
+  <div class="shop-catalog-info">
+    <h2><%= link_to product.name, product_url %></h2>
+    <p class="shop-catalog-description"><%= truncate(product.description, length: 115) %></p>
+    <div class="shop-catalog-actions">
+      <p class="shop-price"><%= number_to_currency(product.price_cents / 100.0) %> <small>CAD</small></p>
+      <%= button_to "Add to cart", cart_items_path(product), method: :post,
+            class: "shop-add-to-cart", aria: { label: "Add #{product.name} to cart" } %>
+    </div>
+  </div>
 </article>

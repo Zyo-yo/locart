@@ -4,6 +4,7 @@ class CartsController < ApplicationController
     @items = Product.where(id: cart.keys).order(:name).map do |product|
       [product, cart.fetch(product.id.to_s)]
     end
+    @subtotal_cents = @items.sum { |product, quantity| product.price_cents * quantity }
   end
 
   def create
