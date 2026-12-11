@@ -54,6 +54,6 @@ class StorefrontController < ApplicationController
       products
     end
 
-    @products = products.order(:name, :id).page(params[:page]).per(12)
+    @products = products.with_attached_image.order(:name, :id).page(params[:page]).per(12)
   end
 end
