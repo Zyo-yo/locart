@@ -1,0 +1,9 @@
+one:
+  slug: about
+  title: About Locart
+  body: Meet the Manitoba makers behind Locart.
+
+two:
+  slug: contact
+  title: Contact Locart
+  body: Send us a question about the shop.
