@@ -24,6 +24,8 @@ ActiveAdmin.register Order do
       row :stripe_customer_id
       row("Total (CAD)") { |order| number_to_currency(order.total_cents / 100.0) }
     end
+
+    active_admin_comments_for(resource)
   end
 
   action_item :ship, only: :show, if: proc { resource.status == "paid" } do

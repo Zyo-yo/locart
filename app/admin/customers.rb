@@ -23,5 +23,7 @@ ActiveAdmin.register Customer do
       row("Last sign-in") { |customer| customer.last_login_at || "Not yet recorded" }
       row("Orders") { |customer| customer.orders.count }
     end
+
+    active_admin_comments_for(resource)
   end
 end

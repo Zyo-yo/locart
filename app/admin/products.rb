@@ -10,6 +10,20 @@ ActiveAdmin.register Product do
     actions
   end
 
+  show do
+    attributes_table do
+      row :name
+      row :description
+      row("Price (CAD)") { |product| number_to_currency(product.price_cents / 100.0) }
+      row("Categories") { |product| product.categories.map(&:name).join(", ") }
+      row("Product photo") do |product|
+        image_tag(product.image.variant(:thumbnail), alt: product.name) if product.image.attached?
+      end
+    end
+
+    active_admin_comments_for(resource)
+  end
+
   form do |f|
     f.semantic_errors
     f.inputs "Product details" do
